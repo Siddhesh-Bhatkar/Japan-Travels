@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Explorer - Your Gateway to Japan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23ff6b6b" width="1200" height="800"/><circle fill="%23feca57" cx="200" cy="200" r="80"/><polygon fill="%234834d4" points="600,100 700,300 500,300"/><rect fill="%2348dbfb" x="800" y="400" width="200" height="150"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo::before {
+            content: '🗾';
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Destination Grid */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 5%;
+        }
+
+        .destination-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .destination-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 4rem 5%;
+            margin-top: -50px;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .destinations-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .about-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">Japan Explorer</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="destination.html">DESTINATION</a></li>
+                <li><a href="packages.html">PACKAGES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="login.html">LOGIN</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Discover Japan</h1>
+                <p>Experience the perfect blend of ancient traditions and modern innovation. From bustling Tokyo streets to serene Kyoto temples, embark on an unforgettable journey through the Land of the Rising Sun.</p>
+            </div>
+        </div>
+
+        <!-- Destination Preview Grid -->
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #ff6b6b, #feca57); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🏯</div>
+                <h3>Tokyo</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #4834d4, #48dbfb); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">⛩️</div>
+                <h3>Kyoto</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #0abde3, #006ba6); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🗻</div>
+                <h3>Mount Fuji</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #ff9ff3, #f368e0); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🌸</div>
+                <h3>Osaka</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #feca57, #ff9ff3); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🦌</div>
+                <h3>Nara</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #48dbfb, #0abde3); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🏝️</div>
+                <h3>Okinawa</h3>
+            </div>
+            <div class="destination-card">
+                <div style="width: 100%; height: 100px; background: linear-gradient(45deg, #ff6348, #ff4757); border-radius: 10px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🌋</div>
+                <h3>Hakone</h3>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>About Us</h2>
+            <p>Welcome to Japan Explorer - Your Gateway to Japan!</p>
+            <p>At Japan Explorer, we are passionate about helping you explore the hidden gems of Japan's stunning regions. From ancient temples and traditional gardens to bustling modern cities and pristine natural landscapes, Japan offers an extraordinary blend of experiences that captivate every traveler.</p>
+            <p>Our expert local guides and carefully crafted itineraries ensure you experience the authentic culture, taste the finest cuisine, and witness the breathtaking beauty that makes Japan truly unique. Whether you're seeking spiritual enlightenment in mountain monasteries, culinary adventures in local markets, or technological marvels in futuristic cities, we provide personalized journeys that create memories to last a lifetime.</p>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🏯 Cultural Heritage</h3>
+                    <p>Explore ancient temples, traditional gardens, and historic districts that preserve Japan's rich cultural legacy.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🍜 Culinary Adventures</h3>
+                    <p>Savor authentic Japanese cuisine from street food to Michelin-starred restaurants across the country.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚄 Modern Marvels</h3>
+                    <p>Experience cutting-edge technology, bullet trains, and futuristic cities that define modern Japan.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌸 Natural Beauty</h3>
+                    <p>Witness stunning cherry blossoms, majestic Mount Fuji, and pristine natural landscapes throughout the seasons.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Japan Explorer. All rights reserved.</p>
+        <p>Discover the beauty, culture, and innovation of Japan with us.</p>
+    </footer>
+</body>
+</html>

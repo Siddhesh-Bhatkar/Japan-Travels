@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packages - Japan Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo::before {
+            content: '🗾';
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Package Cards */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .package-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .package-header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .classic-japan { background: linear-gradient(45deg, #ff6b6b, #feca57); }
+        .cultural-heritage { background: linear-gradient(45deg, #4834d4, #48dbfb); }
+        .nature-adventure { background: linear-gradient(45deg, #0abde3, #006ba6); }
+        .luxury-experience { background: linear-gradient(45deg, #ff9ff3, #f368e0); }
+        .food-culture { background: linear-gradient(45deg, #feca57, #ff9ff3); }
+        .spiritual-journey { background: linear-gradient(45deg, #48dbfb, #0abde3); }
+
+        .package-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .package-duration {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .package-content {
+            padding: 2rem;
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .package-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .package-features li::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .book-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Japan Explorer</div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="destination.html">DESTINATION</a></li>
+            <li><a href="packages.html" class="active">PACKAGES</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="login.html">LOGIN</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Travel Packages</h1>
+            <p>Carefully crafted journeys to experience the best of Japan</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active">All Packages</button>
+                <button class="filter-btn">Cultural</button>
+                <button class="filter-btn">Adventure</button>
+                <button class="filter-btn">Luxury</button>
+                <button class="filter-btn">Budget</button>
+            </div>
+        </div>
+
+        <!-- Packages -->
+        <div class="packages-container">
+            <!-- Classic Japan Package -->
+            <div class="package-card">
+                <div class="popular-badge">Most Popular</div>
+                <div class="package-header classic-japan">
+                    <div class="package-icon">🏯</div>
+                    <div class="package-title">Classic Japan Discovery</div>
+                    <div class="package-duration">7 Days • 6 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥180,000</div>
+                    <div class="package-description">
+                        Experience the essential highlights of Japan including Tokyo's modern marvels, Kyoto's ancient temples, and Mount Fuji's majestic beauty. Perfect for first-time visitors.
+                    </div>
+                    <ul class="package-features">
+                        <li>Tokyo, Kyoto, Mount Fuji</li>
+                        <li>Bullet train experiences</li>
+                        <li>Traditional ryokan stay</li>
+                        <li>Guided temple tours</li>
+                        <li>Cultural activities</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Cultural Heritage Package -->
+            <div class="package-card">
+                <div class="package-header cultural-heritage">
+                    <div class="package-icon">⛩️</div>
+                    <div class="package-title">Cultural Heritage Journey</div>
+                    <div class="package-duration">10 Days • 9 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥250,000</div>
+                    <div class="package-description">
+                        Immerse yourself in Japan's rich cultural heritage with visits to historic temples, traditional craftsmen, tea ceremonies, and UNESCO World Heritage sites.
+                    </div>
+                    <ul class="package-features">
+                        <li>Kyoto, Nara, Kanazawa</li>
+                        <li>UNESCO Heritage sites</li>
+                        <li>Tea ceremony experience</li>
+                        <li>Traditional craft workshops</li>
+                        <li>Geisha district tours</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Nature Adventure Package -->
+            <div class="package-card">
+                <div class="package-header nature-adventure">
+                    <div class="package-icon">🗻</div>
+                    <div class="package-title">Nature & Adventure</div>
+                    <div class="package-duration">8 Days • 7 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥220,000</div>
+                    <div class="package-description">
+                        Explore Japan's stunning natural landscapes from Mount Fuji to Hakone hot springs, Alpine routes, and pristine national parks with outdoor activities.
+                    </div>
+                    <ul class="package-features">
+                        <li>Mount Fuji climbing</li>
+                        <li>Hakone hot springs</li>
+                        <li>Alpine hiking trails</li>
+                        <li>Lake activities</li>
+                        <li>National park tours</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Luxury Experience Package -->
+            <div class="package-card">
+                <div class="package-header luxury-experience">
+                    <div class="package-icon">💎</div>
+                    <div class="package-title">Luxury Japan Experience</div>
+                    <div class="package-duration">12 Days • 11 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥480,000</div>
+                    <div class="package-description">
+                        Experience Japan in ultimate luxury with premium accommodations, private guides, exclusive experiences, and michelin-starred dining throughout your journey.
+                    </div>
+                    <ul class="package-features">
+                        <li>5-star luxury hotels</li>
+                        <li>Private guided tours</li>
+                        <li>Michelin-starred dining</li>
+                        <li>Exclusive cultural experiences</li>
+                        <li>Premium transportation</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Food & Culture Package -->
+            <div class="package-card">
+                <div class="package-header food-culture">
+                    <div class="package-icon">🍜</div>
+                    <div class="package-title">Culinary Japan Tour</div>
+                    <div class="package-duration">9 Days • 8 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥280,000</div>
+                    <div class="package-description">
+                        A gastronomic journey through Japan's diverse culinary landscape including cooking classes, market tours, sake tasting, and visits to renowned restaurants.
+                    </div>
+                    <ul class="package-features">
+                        <li>Tokyo, Osaka, Kyoto food tours</li>
+                        <li>Sushi making classes</li>
+                        <li>Sake brewery visits</li>
+                        <li>Local market experiences</li>
+                        <li>Regional specialty tastings</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Spiritual Journey Package -->
+            <div class="package-card">
+                <div class="package-header spiritual-journey">
+                    <div class="package-icon">🧘</div>
+                    <div class="package-title">Spiritual Japan Journey</div>
+                    <div class="package-duration">6 Days • 5 Nights</div>
+                </div>
+                <div class="package-content">
+                    <div class="package-price">¥160,000</div>
+                    <div class="package-description">
+                        Find inner peace through temple stays, meditation sessions, zen gardens, and spiritual practices in Japan's most sacred locations.
+                    </div>
+                    <ul class="package-features">
+                        <li>Temple lodging experiences</li>
+                        <li>Meditation sessions</li>
+                        <li>Zen garden visits</li>
+                        <li>Buddhist ceremonies</li>
+                        <li>Mountain retreats</li>
+                    </ul>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const packageCards = document.querySelectorAll('.package-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.textContent.toLowerCase();
+                
+                packageCards.forEach(card => {
+                    if (filter === 'all packages') {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'block';
+                    }
+                });
+            });
+        });
+
+        // Book now functionality
+        const bookButtons = document.querySelectorAll('.book-btn');
+        bookButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Thank you for your interest! Please contact us to complete your booking.');
+            });
+        });
+    </script>
+</body>
+</html>

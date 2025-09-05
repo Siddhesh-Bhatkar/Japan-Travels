@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Japan Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo::before {
+            content: '🗾';
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid #ff6b6b;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Destination Cards */
+        .destinations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .destination-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tokyo { background: linear-gradient(45deg, #ff6b6b, #feca57); }
+        .kyoto { background: linear-gradient(45deg, #4834d4, #48dbfb); }
+        .fuji { background: linear-gradient(45deg, #0abde3, #006ba6); }
+        .osaka { background: linear-gradient(45deg, #ff9ff3, #f368e0); }
+        .nara { background: linear-gradient(45deg, #feca57, #ff9ff3); }
+        .okinawa { background: linear-gradient(45deg, #48dbfb, #0abde3); }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .card-content p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .card-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .highlight-tag {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .destinations-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Japan Explorer</div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="destination.html" class="active">DESTINATION</a></li>
+            <li><a href="packages.html">PACKAGES</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="login.html">LOGIN</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Explore Japan's Destinations</h1>
+            <p>Discover the diverse beauty and rich culture of Japan's most iconic destinations</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active">All Destinations</button>
+                <button class="filter-btn">Traditional</button>
+                <button class="filter-btn">Modern Cities</button>
+                <button class="filter-btn">Nature</button>
+                <button class="filter-btn">Cultural</button>
+            </div>
+        </div>
+
+        <!-- Destinations -->
+        <div class="destinations-container">
+            <!-- Tokyo -->
+            <div class="destination-card">
+                <div class="card-image tokyo">🏯</div>
+                <div class="card-content">
+                    <h2>Tokyo</h2>
+                    <p>Experience the vibrant capital of Japan, where ultra-modern skyscrapers blend seamlessly with traditional temples. Tokyo offers world-class shopping, incredible cuisine, and cutting-edge technology alongside peaceful gardens and historic neighborhoods.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Shibuya Crossing</span>
+                        <span class="highlight-tag">Tokyo Skytree</span>
+                        <span class="highlight-tag">Senso-ji Temple</span>
+                        <span class="highlight-tag">Harajuku</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kyoto -->
+            <div class="destination-card">
+                <div class="card-image kyoto">⛩️</div>
+                <div class="card-content">
+                    <h2>Kyoto</h2>
+                    <p>The former imperial capital preserves Japan's cultural heart with over 2,000 temples and shrines. Walk through bamboo groves, witness traditional geisha culture, and experience the serene beauty of perfectly maintained gardens and ancient architecture.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Fushimi Inari</span>
+                        <span class="highlight-tag">Bamboo Grove</span>
+                        <span class="highlight-tag">Kinkaku-ji</span>
+                        <span class="highlight-tag">Gion District</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mount Fuji -->
+            <div class="destination-card">
+                <div class="card-image fuji">🗻</div>
+                <div class="card-content">
+                    <h2>Mount Fuji</h2>
+                    <p>Japan's iconic sacred mountain and highest peak offers breathtaking views and spiritual significance. Whether climbing to the summit or viewing from the surrounding lakes and hot springs, Mount Fuji provides unforgettable natural beauty.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Climbing Season</span>
+                        <span class="highlight-tag">Lake Kawaguchi</span>
+                        <span class="highlight-tag">Hot Springs</span>
+                        <span class="highlight-tag">Sunset Views</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Osaka -->
+            <div class="destination-card">
+                <div class="card-image osaka">🌸</div>
+                <div class="card-content">
+                    <h2>Osaka</h2>
+                    <p>Known as Japan's kitchen, Osaka delights food lovers with incredible street food, takoyaki, and okonomiyaki. The city combines historic Osaka Castle with modern entertainment districts and warm, welcoming locals known for their humor and hospitality.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Osaka Castle</span>
+                        <span class="highlight-tag">Dotonbori</span>
+                        <span class="highlight-tag">Street Food</span>
+                        <span class="highlight-tag">Universal Studios</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nara -->
+            <div class="destination-card">
+                <div class="card-image nara">🦌</div>
+                <div class="card-content">
+                    <h2>Nara</h2>
+                    <p>Japan's first permanent capital charms visitors with friendly deer roaming freely through Nara Park. Home to the massive Todai-ji Temple with its giant bronze Buddha statue, Nara offers a peaceful glimpse into Japan's ancient Buddhist heritage.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Sacred Deer</span>
+                        <span class="highlight-tag">Todai-ji Temple</span>
+                        <span class="highlight-tag">Great Buddha</span>
+                        <span class="highlight-tag">Kasuga Taisha</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Okinawa -->
+            <div class="destination-card">
+                <div class="card-image okinawa">🏝️</div>
+                <div class="card-content">
+                    <h2>Okinawa</h2>
+                    <p>Japan's tropical paradise features pristine beaches, crystal-clear waters, and unique Ryukyu culture. Perfect for diving, snorkeling, and relaxation, Okinawa offers a different side of Japan with its subtropical climate and laid-back island atmosphere.</p>
+                    <div class="card-highlights">
+                        <span class="highlight-tag">Beach Paradise</span>
+                        <span class="highlight-tag">Coral Reefs</span>
+                        <span class="highlight-tag">Ryukyu Culture</span>
+                        <span class="highlight-tag">Blue Caves</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const destinationCards = document.querySelectorAll('.destination-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.textContent.toLowerCase();
+
+                destinationCards.forEach(card => {
+                    if (filter === 'all destinations') {
+                        card.style.display = 'block';
+                    } else {
+                        // Simple filter logic - in a real app, you'd add data attributes
+                        card.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
